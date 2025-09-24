@@ -1,0 +1,264 @@
+.storage-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 0;
+  flex-wrap: no-wrap;
+  width: 100%;
+  height: 100vh;
+  padding: 0 1.5rem 1.5rem 1.5rem;
+}
+
+.storage {
+  height: 100%;
+}
+.storage .navbar {
+  height: 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  overflow: hidden;
+}
+.storage .navbar .left_menu {
+  display: flex;
+  align-items: center;
+}
+.storage .navbar .left_menu .file_form {
+  margin: 0 0.5rem;
+}
+.storage .navbar .left_menu .logo {
+  margin-right: 0.5rem;
+}
+.storage .navbar .left_menu button {
+  padding: 0.3rem 1.25rem 0.3rem 0.8rem;
+}
+.storage .navbar .right_menu {
+  margin-left: auto;
+}
+.storage .navbar .right_menu .account {
+  margin-left: 0.5rem;
+}
+.storage .storage_area .folder_list {
+  margin-top: 1rem;
+}
+.storage .storage_area .placeholder {
+  background-color: #e0e0e0;
+  border: 2px dashed #b0b0b0;
+  height: 1.5rem;
+  margin: 0.5rem 0;
+}
+.storage .storage_area .list_item {
+  display: flex;
+  align-items: center;
+  padding: 0.5rem 0;
+  border-top: 1px solid #000;
+}
+.storage .storage_area .list_item .move_resource_icon {
+  width: 1rem;
+  height: 0.82rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  margin: 0px 0.5rem;
+  cursor: pointer;
+}
+.storage .storage_area .list_item .move_resource_icon span {
+  width: 100%;
+  height: 1px;
+  background-color: #121212;
+}
+.storage .storage_area .list_item .link:hover {
+  cursor: pointer;
+}
+.storage .storage_area .list_item .link {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.storage .storage_area .list_item .name--wrapper .input {
+  width: 8rem;
+  display: inline-block;
+  padding: 0.4rem;
+  border: none;
+  border-radius: 0.5rem;
+}
+.storage .storage_area .list_item .name--wrapper .extension_text {
+  color: #c2c2c2;
+  margin-left: 0.5rem;
+}
+.storage .storage_area .list_item .buttons_group {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+}
+.storage .storage_area .list_item .buttons_group .more {
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+.storage .storage_area .list_item .buttons_group .more .dot {
+  width: 4px;
+  height: 4px;
+  background-color: black;
+  border-radius: 50%;
+}
+.storage .storage_area .list_item .buttons_group .more .dot:nth-child(even) {
+  margin: 0 0.1rem;
+}
+.storage .storage_area .list_item .buttons_group .more:hover {
+  cursor: pointer;
+}
+.storage .storage_area .list_item .buttons_group .remove_form {
+  display: inline-block;
+  vertical-align: middle;
+  z-index: 2;
+  margin: 0 0.75rem;
+}
+.storage .storage_area .list_item .buttons_group .remove_form .remove_btn {
+  background-color: transparent;
+  border: none;
+  border-radius: 50%;
+  padding: 0;
+  transform: rotate(45deg) scale(1.6);
+}
+.storage .storage_area .list_item .buttons_group .remove_form .remove_btn:hover {
+  cursor: pointer;
+}
+.storage .storage_area .list_item .image--wrapper {
+  margin: 0 1.5rem 0 0.5rem;
+}
+.storage .storage_area .list_item .image--wrapper .image {
+  vertical-align: middle;
+}
+.storage .storage_area .list_item .image--wrapper:hover {
+  cursor: pointer;
+}
+.storage .storage_area .list_item:last-child {
+  border-bottom: 1px solid #000;
+}
+.storage .storage_area .folder_navigation {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  margin-top: 1rem;
+  padding: 0.2rem 0.5rem;
+  background-color: #e3e3e3;
+  box-sizing: border-box;
+}
+.storage .storage_area .folder_navigation .folders--wrapper {
+  width: 100%;
+  display: flex;
+  overflow-x: scroll;
+  padding-top: 0.5rem;
+}
+.storage .storage_area .folder_navigation .folders--wrapper::-webkit-scrollbar {
+  height: 0.5rem;
+}
+.storage .storage_area .folder_navigation .folders--wrapper::-webkit-scrollbar-thumb {
+  background-color: #ebebeb;
+  border-radius: 0.5rem;
+}
+.storage .storage_area .folder_navigation .folders--wrapper::-webkit-scrollbar-track {
+  background-color: #e3e3e3;
+  border-radius: 0.5rem;
+}
+.storage .storage_area .folder_navigation .icon {
+  display: flex;
+  align-items: center;
+  margin-left: 0.5rem;
+  padding: 0.5rem 0;
+  cursor: pointer;
+}
+.storage .upload_area {
+  margin-top: 1rem;
+  height: calc(100% - 105px);
+}
+
+.popup--wrapper {
+  padding: 1rem;
+  position: absolute;
+  inset: 0;
+}
+.popup--wrapper .popup_background {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background-color: #ffffff88;
+  border: 1px solid black;
+}
+.popup--wrapper .popup {
+  position: relative;
+  left: 50%;
+  top: 50%;
+  z-index: 5;
+  transform: translate(-50%, -50%);
+  box-sizing: border-box;
+  max-width: 400px;
+  height: 10rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-around;
+  padding: 1rem 2rem;
+  background-color: #ffffff;
+  border-radius: 0.8rem;
+  box-shadow: 0px 0px 70px 0px rgba(0, 0, 0, 0.11);
+}
+@media (max-width: 400px) {
+  .popup--wrapper .popup {
+    justify-content: space-between;
+  }
+}
+.popup--wrapper .popup .input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.2rem 0.4rem;
+}
+.popup--wrapper .popup .buttons-wrapper {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+}
+@media (max-width: 400px) {
+  .popup--wrapper .popup .buttons-wrapper {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+}
+
+.popup--wrapper.alert_popup .error_message {
+  text-align: center;
+  color: red;
+}
+.popup--wrapper.alert_popup .popup {
+  justify-content: center;
+}
+.popup--wrapper.alert_popup .alert_btn {
+  width: 4rem;
+  margin-top: 1rem;
+  cursor: pointer;
+}
+
+.more_popup {
+  position: absolute;
+  bottom: -2rem;
+  right: 2rem;
+  max-width: 12rem;
+  padding: 0.5rem;
+  background-color: #fff;
+  border: 1px solid black;
+}
+.more_popup .popupBtn {
+  background-color: transparent;
+  border: none;
+  white-space: nowrap;
+}
+.more_popup .popupBtn:hover {
+  cursor: pointer;
+}
+
+/*# sourceMappingURL=storage.css.map */

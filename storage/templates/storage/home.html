@@ -1,0 +1,274 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load icons %}
+
+{% block meta %}
+    {% autoescape off %}
+        {{ meta_tags }}
+    {% endautoescape %}
+{% endblock %}
+
+{% block refs %}
+    <link rel="stylesheet" type="text/css" href="{% static 'styles/css/home.css' %}">
+{% endblock %}
+
+{% block content %}
+    <input type="hidden" name="folder-id" value="{{ folder.id }}">
+
+    <div class="home-page-container">
+        <div class="navbar">
+            <div class="resource-history">
+                {% if not folder.is_root and folder.user == user %}
+                    <div class="privacy-settings">
+                        <div 
+                            class="privacy-setting view-setting {% if folder.is_public %}active{% endif %} pointer" 
+                            data-is-public="{% if folder.is_public %}true{% else %}false{% endif %}"
+                            {% if not user.is_authenticated %}title="Login to make this note public."{% endif %}
+                        >
+                            {% if folder.is_public %}
+                                {% icon 'eye-off' 'icon inactive-icon hidden' style="stroke-width: 1" %}
+                                {% icon 'eye' 'icon active-icon' %}
+                            {% else %}
+                                {% icon 'eye-off' 'icon inactive-icon' %}
+                                {% icon 'eye' 'icon active-icon hidden' %}
+                            {% endif %}
+                            <span>View</span>
+                        </div>
+                    </div>
+                {% endif %}
+
+                {% if folder.user == user %}
+                    {% for folder in folder.history %}
+                        <a 
+                            href="{% url 'folder' folder.token %}" 
+                            class="resource folder"
+                            data-id="{{ folder.id }}"
+                            data-is-root="{% if folder.is_root %}true{% else %}false{% endif %}"
+                        >
+                            <div class="name">
+                                {{ folder.name }}
+                            </div>
+                        </a>
+
+                        <span class="separator">
+                            {% if folder.is_root or forloop.last %}•{% else %}/{% endif %}
+                        </span>
+                    {% endfor %}
+                {% else %}
+                    <a href="{% url 'home' %}" class="resource folder">
+                        <div class="name">
+                            Bytespace
+                        </div>
+                    </a>
+                    <span class="separator">•</span>
+                {% endif %}
+
+                <div 
+                    class="current resource"
+                    data-id="{{ folder.id }}"
+                    data-is-root="{% if folder.is_root %}true{% else %}false{% endif %}"
+                >
+                    <div class="name">
+                        {{ folder.name }}
+                    </div>
+
+                    {% if not folder.is_root and folder.user == user %}
+                        <button 
+                            class="edit-button"
+                            data-name="{{ folder.name }}"
+                        >
+                            {% icon 'edit-2' 'icon' %}
+                        </button>
+                    {% endif %}
+                </div>
+            </div>
+
+            {% if user.is_authenticated %}
+                <a href="{% url 'logout' %}" class="logout-button" onclick="return confirm('Are you sure you want to logout?');">
+                    {% icon 'log-out' 'icon' %}
+                    <span>Logout</span>
+                </a>
+            {% else %}
+                <a href="{% url 'login' %}" class="login-button">
+                    {% icon 'log-in' 'icon' %}
+                    <span>Login</span>
+                </a>
+            {% endif %}
+        </div>
+
+        <div class="resources-container">
+            {% if folder.resources %}
+                <ul class="resource-list">
+                    {% for resource in folder.sorted_resources %}                       
+                        <li 
+                            class="resource {{ resource.type }}"
+                            data-type="{{ resource.type }}"
+                            data-id="{{ resource.id }}"
+                            
+                            {% if resource.type == 'folder' or resource.type == 'file' %}
+                                data-name="{{ resource.name }}"
+                                data-token="{{ resource.token }}"
+                            {% elif resource.type == 'url' %}
+                                data-url="{{ resource.url }}"
+                            {% endif %}
+                        > 
+                            <div class="options-container">
+                                <button class="select-button option">
+                                    {% icon 'square' 'not-selected-icon icon' %}
+                                    {% icon 'check-square' 'selected-icon icon hidden' %}
+                                </button>
+                                {% if folder.user == user %}
+                                    <button class="move-button option unavailable-when-selecting" draggable="true">
+                                        {% icon 'menu' 'icon' %}
+                                    </button>
+                                {% endif %}
+                            </div>
+                            <div class="name-container">
+                                <div class="type-icon">
+                                    {% if resource.type == 'folder' %}
+                                        {% icon 'folder' 'icon' %}
+                                    {% elif resource.type == 'file' %}
+                                        {% icon 'file-text' 'icon' %}
+                                    {% elif resource.type == 'url' %}
+                                        {% icon 'link' 'icon' %}
+                                    {% endif %}
+                                </div>
+                                <a 
+                                    class="name"
+                                    data-token="{{ resource.token }}"
+                                    {% if resource.type == 'url' %}
+                                        href="{{ resource.url }}" target="_blank"
+                                    {% elif resource.type == 'folder' and folder.user == user %}
+                                        href="{% url 'folder' resource.token %}"
+                                    {% else %}
+                                        href="{% url 'file' resource.id %}"
+                                    {% endif %}
+
+                                    {% if resource.type == 'folder' and not folder.user == user %}
+                                        title="This folder is private"
+                                        onclick="alert('This folder is private'); event.preventDefault();"
+                                    {% elif resource.type == 'file' %}
+                                        data-download-url="{% url 'download_file' resource.id %}"
+                                    {% endif %}
+                                >
+                                    {% if resource.type == 'folder' or resource.type == 'file' %}
+                                        {{ resource.name }}
+                                    {% elif resource.type == 'url' %}
+                                        {{ resource.url }}
+                                    {% endif %}
+                                </a>
+                                
+                                {% if folder.user == user %}
+                                    <button class="edit-button option unavailable-when-selecting">
+                                        {% icon 'edit-2' 'icon' %}
+                                    </button>
+                                {% endif %}
+                            </div>
+
+                            {% if folder.user == user %}
+                                <button class="delete-button option unavailable-when-selecting delete-{{ resource.type }}-{{ resource.id }}">
+                                    {% icon 'trash-2' 'icon' %}
+                                </button>
+                                <script type="module">
+                                    import { deleteResource } from '/static/scripts/api/deleteResource.js';
+
+                                    const deleteButton = document.querySelector('.delete-{{ resource.type }}-{{ resource.id }}');
+
+                                    deleteButton.addEventListener('click', async () => {
+                                        if (!confirm('Are you sure you want to delete this {{ resource.type }}?')) {
+                                            return;
+                                        }
+
+                                        const { success, payload, errorMessage } = await deleteResource({
+                                            type: '{{ resource.type }}',
+                                            id: parseInt('{{ resource.id }}')
+                                        });
+
+                                        if (!success) {
+                                            alert(errorMessage ? errorMessage : 'Failed to delete {{ resource.type }}');
+                                        }
+
+                                        window.location.href = payload.url;
+                                    });
+                                </script>
+                            {% endif %}
+                        </li>
+                    {% endfor %}
+                </ul>
+                
+                <div class="empty-state hidden">
+                    <div class="icon">
+                        {% icon 'folder' 'icon' %}
+                    </div>
+                    <div class="text">
+                        This folder is empty
+                    </div>
+                </div>
+            {% else %}
+                <div class="empty-state">
+                    <div class="icon">
+                        {% icon 'folder' 'icon' %}
+                    </div>
+                    <div class="text">
+                        This folder is empty
+                    </div>
+                </div>
+            {% endif %}
+
+            <div class="no-search-results hidden">
+                <div class="icon">
+                    {% icon 'minus-square' 'icon' %}
+                </div>
+                <div class="text">
+                    No results found
+                </div>
+            </div>
+        </div>
+
+        <div class="task-bar">
+            <button class="option select-all-button">
+                {% icon 'square' 'not-selected-icon icon' %}
+                {% icon 'check-square' 'selected-icon icon hidden' %}
+            </button>
+            <button class="option download-button hidden requires-selection requires-file-selection">
+                {% icon 'download' 'icon' %}
+            </button>
+
+            {% if folder.user == user %}
+                <button class="option delete-button hidden requires-selection">
+                    {% icon 'trash-2' 'icon' %}
+                </button>
+            {% endif %}
+
+            <input type="text" class="search-bar" placeholder="Search">
+
+            {% if folder.user == user %}
+                <button class="option create-folder-button" title="Create folder">
+                    {% icon 'folder-plus' 'icon' %}
+                    <span class="text">Folder</span>
+                </button>
+                <button class="option upload-files-button" title="Upload files">
+                    {% icon 'file-plus' 'icon' %}
+                    <span class="text">File</span>
+                </button>
+                <button class="option create-url-button" title="Create URL">
+                    {% icon 'link' 'icon' %}
+                    <span class="text">URL</span>
+                </button>
+            {% endif %}
+        </div>
+        <div class="body-overlay hidden"></div>
+    </div>
+{% endblock %}
+
+{% block scripts %}
+    <script type="module" src="{% static 'scripts/home/taskbar.js' %}"></script>
+    <script type="module" src="{% static 'scripts/home/select.js' %}"></script>
+    <script type="module" src="{% static 'scripts/home/search.js' %}"></script>
+    
+    {% if folder.user == user %}
+        <script type="module" src="{% static 'scripts/home/editName.js' %}"></script>
+        <script type="module" src="{% static 'scripts/home/privacy.js' %}"></script>
+        <script type="module" src="{% static 'scripts/home/dragAndDrop.js' %}"></script>
+    {% endif %}
+{% endblock %}

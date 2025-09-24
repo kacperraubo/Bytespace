@@ -1,0 +1,12 @@
+.vscode
+.venv
+.idea
+.ebextensions
+.github
+.platform
+.env
+
+__pycache__
+*.pyc
+*.ps1
+*.zip

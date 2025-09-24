@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load icons %}
+
+{% block meta %}
+    {% autoescape off %}
+        {{ meta_tags }}
+    {% endautoescape %}
+{% endblock %}
+
+{% block refs %}
+    <link rel="stylesheet" type="text/css" href="{% static 'styles/css/file.css' %}">
+{% endblock %}
+
+{% block content %}
+    <input type="hidden" name="file-id" value="{{ file.id }}">
+    <input type="hidden" name="file-name" value="{{ file.name }}">
+
+    <div class="file-page-container">
+        <div class="preview loading">
+            {% icon 'loader' 'icon' %}
+            <div class="message">
+                Loading...
+            </div>
+        </div>
+        <div class="preview error hidden">
+            {% icon 'alert-octagon' 'icon' %}
+            <div class="message">
+                An error occurred while trying to preview the file.
+            </div>
+        </div>
+        <div class="preview unknown-file-type hidden">
+            {% icon 'file' 'icon' %}
+            <div class="message">
+                This file type is not supported for preview.
+            </div>
+        </div>
+        <div class="preview image hidden">
+            <img class="image" src="" alt="File preview">
+        </div>
+        <div class="preview pdf hidden">
+            <iframe class="pdf" src="" title="File preview"></iframe>
+        </div>
+        <div class="preview audio hidden">
+            <audio class="audio" controls>
+                <source src="" type="audio/mpeg">
+                Your browser does not support the audio element.
+            </audio>
+        </div>
+        <div class="preview video hidden">
+            <video class="video" controls>
+                <source src="" type="video/mp4">
+                Your browser does not support the video element.
+            </video>
+        </div>
+        <div class="preview text hidden">
+            <pre class="text"></pre>
+        </div>
+        <div class="task-bar fixed">
+            <button class="option download-button">
+                {% icon 'download' 'icon' %}
+            </button>
+            <a class="option" href="{% url 'folder' file.folder.token %}">
+                <span class="text">
+                    Go to {{ file.folder.name }}
+                </span>
+            </a>
+        </div>
+    </div>
+{% endblock %}
+
+{% block scripts %}
+    <script src="{% static 'scripts/file/taskbar.js' %}" type="module"></script>
+    <script src="{% static 'scripts/file/preview.js' %}" type="module"></script>
+{% endblock %}

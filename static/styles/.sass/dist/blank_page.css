@@ -1,0 +1,30 @@
+.blank {
+  height: 80vh;
+  text-align: center;
+  display: flex;
+  align-items: center;
+}
+.blank .text {
+  margin: auto;
+}
+.blank .analyse_info {
+  width: 250px;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1rem;
+  background-color: white;
+  border: 1px solid black;
+}
+.blank .analyse_info .analyse_btn {
+  width: 4rem;
+  display: block;
+  margin-top: 1rem;
+}
+.blank .analyse_info.hidden_view {
+  display: none;
+}

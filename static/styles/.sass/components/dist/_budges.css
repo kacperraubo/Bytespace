@@ -1,0 +1,10 @@
+.badge {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  background-color: #e4e4e4;
+  padding: 0.5rem 1rem;
+  border-radius: 1rem;
+}

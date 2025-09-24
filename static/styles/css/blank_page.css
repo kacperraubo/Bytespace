@@ -1,0 +1,42 @@
+.blank {
+  height: 80vh;
+  text-align: center;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+}
+.blank .text {
+  margin: auto;
+}
+.blank .analyse_info {
+  width: 250px;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  -webkit-transform: translateX(-50%);
+          transform: translateX(-50%);
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  padding: 1rem;
+  background-color: white;
+  border: 1px solid black;
+}
+.blank .analyse_info .analyse_btn {
+  width: 4rem;
+  display: block;
+  margin-top: 1rem;
+}
+.blank .analyse_info.hidden_view {
+  display: none;
+}/*# sourceMappingURL=blank_page.css.map */

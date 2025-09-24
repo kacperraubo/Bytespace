@@ -1,0 +1,88 @@
+.badge {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  background-color: #e4e4e4;
+  padding: 0.5rem 1rem;
+  border-radius: 1rem;
+}
+
+.hidden_view {
+  display: none;
+}
+
+.ellipsis_text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+* *::before *::after {
+  box-sizing: border-box;
+}
+
+html {
+  height: 100%;
+}
+
+body {
+  height: calc(100% - 2rem);
+  margin: 1rem;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 1rem;
+  background-color: #f0f0f0;
+}
+
+body main {
+  height: 100%;
+}
+
+body a {
+  color: #0057ff;
+  text-decoration: none;
+}
+
+body ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+body li {
+  margin: 0;
+  padding: 0;
+}
+
+body .error_text {
+  color: red;
+  font-size: 0.9rem;
+  margin-top: 0.5rem;
+}
+
+body .form_input input {
+  box-sizing: border-box;
+  width: 100%;
+  margin-top: 0.5rem;
+  height: 1.7rem;
+  font-size: 16px;
+  border-radius: 1rem;
+  border-style: solid;
+  border-width: 0.1rem;
+  padding: 0 0.8rem;
+}
+
+body .form_field {
+  margin-top: 1rem;
+}
+
+body .showed_view {
+  display: block;
+}
+
+body .hidden_view {
+  display: none;
+}
+
+/*# sourceMappingURL=globals.css.map */

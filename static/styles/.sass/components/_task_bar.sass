@@ -1,0 +1,48 @@
+@use '../abstracts' as ab
+
+.task-bar
+    @include ab.flex($align: center, $gap: ab.$space-3)
+    @include ab.hidden-scrollbar
+    max-width: 90vw
+    width: fit-content
+    position: sticky
+    bottom: ab.$space-4
+    padding: ab.$space-4
+    margin-top: ab.$space-8
+    border-radius: ab.$rounded-md
+    background-color: ab.$neutral-800
+    overflow: auto
+
+    &.fixed
+        @include ab.transform-half-x-axis
+        position: fixed
+        bottom: ab.$space-4
+
+    .option
+        @include ab.flex($justify: center, $align: center, $gap: ab.$space-2)
+        @include ab.transition-all
+        padding: ab.$space-2
+        border-radius: ab.$rounded-sm
+        background-color: transparent
+
+        .icon
+            color: ab.$neutral-50
+            width: ab.$space-5
+            height: ab.$space-5
+
+        .text
+            color: ab.$neutral-50
+            white-space: nowrap
+
+        &:hover
+            background-color: ab.$neutral-900
+
+    .search-bar
+        max-width: 200px
+        background-color: ab.$neutral-700
+        padding: ab.$space-2
+        border-radius: ab.$rounded-sm
+        color: ab.$neutral-50
+
+        &::placeholder
+            color: ab.$neutral-200
